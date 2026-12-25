@@ -25,6 +25,7 @@ test('json and shopify suppliers', async t => {
 
 test('shop end to end', async t => {
   const { server, store } = await createApp({ password: 'pw', dataDir: await mkdtemp(path.join(os.tmpdir(), 'shop-')) });
+  store.config.acceptOrders = true;
   await store.sync(); await new Promise(r => server.listen(0, r)); t.after(() => server.close());
   const base = `http://localhost:${server.address().port}`, auth = { authorization: 'Basic ' + Buffer.from('admin:pw').toString('base64') };
   const post = (u, b, h = {}) => fetch(base + u, { method: 'POST', headers: { 'content-type': 'application/json', ...h }, body: JSON.stringify(b) });
@@ -37,6 +38,10 @@ test('shop end to end', async t => {
   assert.equal((await post('/api/orders', { customer, items: [{ id: p.id, qty: 1, price: 0.01 }] })).status, 409);
   assert.equal((await post('/api/orders', { customer, items: [{ id: p.id, qty: -1, price: p.price }] })).status, 400);
   assert.equal((await post('/api/orders', { customer, items: [{ id: p.id, qty: 99, price: p.price }] })).status, 409);
+  const good = { customer, items: [{ id: p.id, qty: 2, price: p.price }] };
+  store.config.acceptOrders = false;
+  assert.equal((await post('/api/orders', good)).status, 403);
+  store.config.acceptOrders = true;
   const o = await post('/api/orders', { customer, items: [{ id: p.id, qty: 2, price: p.price }] });
   assert.equal(o.status, 201); assert.equal((await o.json()).total, p.price * 2);
   assert.equal((await post('/api/admin/pricing', {}, auth)).status, 400);

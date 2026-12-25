@@ -30,6 +30,13 @@ You collect payment and place the supplier order yourself. Online payment is not
 Delivery cost is not included in the total.
 
 ## Going live
-Host it somewhere that runs Node and keeps the `data/` folder (or set `DATA_DIR` to one that is kept), and serve it over HTTPS. `data/` holds customer details.
+On Render: sign in at https://render.com with GitHub, then open
+https://render.com/deploy?repo=https://github.com/imranmutyaba1-cmd/tuppence-store and choose Deploy.
+`render.yaml` holds the settings. The admin password is generated for you, under Environment in the service's page.
+
+Ordering is off until you set `"acceptOrders": true` in `config.json`. Do that only once you have real suppliers
+and storage that is kept; on the free plan, saved orders are lost whenever the shop restarts.
+
+Elsewhere: Host it somewhere that runs Node and keeps the `data/` folder (or set `DATA_DIR` to one that is kept), and serve it over HTTPS. `data/` holds customer details.
 
 `npm test` runs the checks. `npm run preview` builds a shop front with no server in `preview/`.

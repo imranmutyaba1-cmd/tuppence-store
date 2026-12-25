@@ -40,7 +40,7 @@ async function load() {
   const r = await fetch(window.STORE_PREVIEW ? 'products.json' : '/api/products');
   if (!r.ok) throw new Error('load failed');
   ({ products, store } = await r.json());
-  $('note').hidden = !window.STORE_PREVIEW;
+  $('note').hidden = store.acceptOrders && !window.STORE_PREVIEW;
   document.querySelectorAll('.logo').forEach(e => { e.textContent = store.name; });
   document.title = store.name + ' shop';
   if (store.email) $('mail').innerHTML = `Questions? <a href="mailto:${esc(store.email)}">${esc(store.email)}</a>`;
@@ -83,7 +83,7 @@ fields.forEach(f => { $(f).value = draft[f] || ''; });
 $('buy').oninput = () => keep(session, 'draft', Object.fromEntries(fields.map(f => [f, $(f).value])));
 $('buy').onsubmit = async e => {
   e.preventDefault(); if (busy) return;
-  if (window.STORE_PREVIEW) { $('err').textContent = 'This is a preview, so the order was not sent.'; return; }
+  if (window.STORE_PREVIEW || !store.acceptOrders) { $('err').textContent = 'The shop is not open yet, so the order was not sent.'; return; }
   busy = true; const go = $('buy').querySelector('.go'); go.disabled = true; $('err').textContent = '';
   try {
     const r = await fetch('/api/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({

@@ -2,6 +2,7 @@
   "storeName": "Tuppence",
   "currency": "USD",
   "contactEmail": "",
+  "acceptOrders": false,
   "syncEveryHours": 6,
   "pricing": { "markupPercent": 15, "minProfit": 2, "paymentFeePercent": 3, "roundTo": 0.5 },
   "suppliers": [

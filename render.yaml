@@ -1,0 +1,19 @@
+# Render (render.com) reads this file to host the shop.
+# The free plan sleeps when idle and loses saved files on restart. Before setting
+# acceptOrders to true in config.json, move to a paid plan and add a disk:
+#   plan: starter
+#   disk: { name: store-data, mountPath: /var/data, sizeGB: 1 }
+#   and an env var DATA_DIR with the value /var/data
+services:
+  - type: web
+    name: tuppence-store
+    runtime: node
+    plan: free
+    buildCommand: npm test
+    startCommand: npm start
+    healthCheckPath: /api/products
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ADMIN_PASSWORD
+        generateValue: true
