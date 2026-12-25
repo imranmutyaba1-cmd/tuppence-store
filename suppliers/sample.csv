@@ -1,0 +1,13 @@
+sku,title,price,category,stock,photo,link,details
+S-101,Mushroom table lamp,24.00,Home,14,img/lamp.svg,https://supplier.example/lamp,"Dome shade in red enamel, with a soft warm glow. Takes one E14 bulb."
+S-102,Over-ear headphones,38.50,Tech,22,img/headphones.svg,https://supplier.example/headphones,"Wireless, padded and foldable. Charges by USB-C."
+S-103,Weekday backpack,31.00,Bags,9,img/backpack.svg,https://supplier.example/backpack,"Water-resistant canvas with a laptop sleeve and front pocket."
+S-104,Enamel mug,6.20,Kitchen,60,img/mug.svg,https://supplier.example/mug,"Holds 350 ml. Fine on a campfire, not in a microwave."
+S-105,Red low-top sneakers,42.00,Wear,7,img/sneaker.svg,https://supplier.example/sneakers,"Canvas upper with a thick rubber sole."
+S-106,Amber sunglasses,11.80,Wear,31,img/sunglasses.svg,https://supplier.example/sunglasses,"Plum frame and warm amber lenses."
+S-107,Leather strap watch,46.00,Wear,5,img/watch.svg,https://supplier.example/watch,"Plain white dial, steel case and brown strap."
+S-108,Insulated bottle,13.40,Kitchen,40,img/bottle.svg,https://supplier.example/bottle,"Steel, double-walled, 600 ml, with a carry loop."
+S-109,Bookshelf speaker,54.00,Tech,0,img/speaker.svg,https://supplier.example/speaker,"Two-way speaker with Bluetooth and line-in. Sold singly."
+S-110,Potted leaf plant,12.50,Home,18,img/plant.svg,https://supplier.example/plant,"Easy indoor plant in a terracotta pot. Water weekly."
+S-111,Stovetop kettle,27.90,Kitchen,11,img/kettle.svg,https://supplier.example/kettle,"Holds 2 litres. Works on gas and electric hobs."
+S-112,Pocket film camera,33.00,Tech,16,img/camera.svg,https://supplier.example/camera,"Reusable 35 mm camera with built-in flash."

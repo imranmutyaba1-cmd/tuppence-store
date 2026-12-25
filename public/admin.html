@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Store admin</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;700&display=swap"><link rel="stylesheet" href="style.css">
+<style>main{padding:28px max(16px,calc(50vw - 620px));display:grid;gap:40px}section{display:grid;gap:14px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:2px solid var(--line);vertical-align:top}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}#price{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end;gap:14px}#price input{margin:4px 0 0}td p{min-width:180px}header button{margin-left:auto}td a{color:inherit}</style></head><body>
+<header><span class="logo">Store admin</span><button class="dark" id="sync">Update from suppliers</button></header><main>
+<p id="msg" role="status"></p>
+<section><h2>Your profit</h2><form id="price"><label>Markup %<input id="markupPercent" type="number" step="any" min="0" required></label><label>Minimum profit per item<input id="minProfit" type="number" step="any" min="0" required></label><label>Payment fee %<input id="paymentFeePercent" type="number" step="any" min="0" max="50" required></label><label>Round price up to nearest<input id="roundTo" type="number" step="any" min="0.01" required></label><button class="go">Save and reprice</button></form></section>
+<section><h2>Orders</h2><div class="scroll" id="orders"></div></section>
+<section><h2>Suppliers</h2><div class="scroll" id="sup"></div></section>
+<section><h2>Products</h2><div class="scroll" id="prod"></div></section></main>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const table=(h,r,empty)=>r.length?`<table><thead><tr>${h.map(x=>`<th class="${x[0]==='#'?'n':''}">${x.replace('#','')}</th>`).join('')}</tr></thead><tbody>${r.join('')}</tbody></table>`:`<p>${empty}</p>`;
+const link=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`:esc(t);
+const steps=['awaiting payment','paid','ordered from supplier','sent','cancelled'];
+function show(d,form){const m=n=>new Intl.NumberFormat(undefined,{style:'currency',currency:d.currency}).format(n);
+if(form)for(const k in d.pricing)$(k).value=d.pricing[k];
+$('orders').innerHTML=table(['Order','Customer','Buy from supplier','#Total','#Profit','Status'],d.orders.map(o=>`<tr><td><b>${esc(o.id)}</b><br>${new Date(o.at).toLocaleString()}</td><td><p>${['name','phone','email','address'].map(k=>esc(o.customer[k])).join('<br>')}</p></td><td><p>${o.items.map(i=>`${i.qty} × ${link(i.url,i.name)} (${esc(i.supplier)} ${esc(i.supplierSku)})`).join('<br>')}</p></td><td class="n">${m(o.total)}</td><td class="n">${m(o.profit)}</td><td><select data-id="${esc(o.id)}" aria-label="Status of ${esc(o.id)}">${steps.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`),'No orders yet.');
+$('sup').innerHTML=table(['Supplier','Last update','#Products','State'],d.suppliers.map(s=>`<tr><td>${esc(s.name)}</td><td>${s.at?new Date(s.at).toLocaleString():'Never'}</td><td class="n">${s.count??0}</td><td>${s.ok?'Working':'Failed: '+esc(s.error)}</td></tr>`),'No supplier is enabled in config.json.');
+$('prod').innerHTML=table(['Product','Supplier','#Stock','#You pay','#You charge','#Profit'],d.products.map(p=>`<tr><td>${link(p.url,p.name)}</td><td>${esc(p.supplier)}</td><td class="n">${p.stock??'?'}</td><td class="n">${m(p.cost)}</td><td class="n">${m(p.price)}</td><td class="n"><b>${m(p.profit)}</b></td></tr>`),'No products yet.')}
+async function call(u,b,ok){$('msg').textContent='Working…';try{const r=await fetch('/api/admin'+u,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{});const d=await r.json();if(!r.ok)throw new Error(d.error);show(d,!b||u==='/pricing');$('msg').textContent=ok||''}catch(e){$('msg').textContent='That did not work: '+e.message}}
+$('sync').onclick=()=>call('/sync',{},'Suppliers checked.');
+$('price').onsubmit=e=>{e.preventDefault();call('/pricing',Object.fromEntries(['markupPercent','minProfit','paymentFeePercent','roundTo'].map(k=>[k,+$(k).value])),'Prices updated.')};
+$('orders').onchange=e=>call('/status',{id:e.target.dataset.id,status:e.target.value},'Order updated.');
+call('')}</script></body></html>

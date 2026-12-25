@@ -1,0 +1,28 @@
+{
+  "storeName": "Tuppence",
+  "currency": "USD",
+  "contactEmail": "",
+  "syncEveryHours": 6,
+  "pricing": { "markupPercent": 15, "minProfit": 2, "paymentFeePercent": 3, "roundTo": 0.5 },
+  "suppliers": [
+    {
+      "id": "sample", "name": "Sample supplier", "enabled": true,
+      "type": "csv", "source": "suppliers/sample.csv", "exchangeRate": 1,
+      "map": { "id": "sku", "name": "title", "cost": "price", "category": "category", "stock": "stock", "image": "photo", "url": "link", "description": "details" }
+    },
+    {
+      "id": "dummyjson", "name": "DummyJSON (test data)", "enabled": false,
+      "type": "json", "source": "https://dummyjson.com/products?limit=100", "list": "products", "exchangeRate": 1,
+      "map": { "id": "id", "name": "title", "cost": "price", "category": "category", "stock": "stock", "image": "thumbnail", "description": "description" }
+    },
+    {
+      "id": "fakestore", "name": "Fake Store API (test data)", "enabled": false,
+      "type": "json", "source": "https://fakestoreapi.com/products", "exchangeRate": 1,
+      "map": { "id": "id", "name": "title", "cost": "price", "category": "category", "image": "image", "description": "description" }
+    },
+    {
+      "id": "shopify-partner", "name": "A Shopify store you have an agreement with", "enabled": false,
+      "type": "shopify", "source": "https://their-store.example", "exchangeRate": 1
+    }
+  ]
+}
