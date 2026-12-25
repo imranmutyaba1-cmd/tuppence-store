@@ -17,3 +17,5 @@ services:
         value: "22"
       - key: ADMIN_PASSWORD
         generateValue: true
+      - key: CJ_API_KEY # from CJ Dropshipping; real products appear once it is set
+        sync: false

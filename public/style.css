@@ -13,13 +13,13 @@ header,.hero,.shop,.how,footer{padding-inline:max(16px,calc(50vw - 620px))}
 header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;padding-block:10px;background:var(--pink);color:var(--plum)}
 .logo{font-size:28px;color:inherit;text-decoration:none}.find{flex:1;max-width:420px;margin-left:auto}
 .find input{width:100%;background:#fff;color:var(--plum);border-color:#fff}.find input::placeholder{color:#6d4a70}
-#open{flex:none}#count{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-left:4px;border-radius:12px;background:#fff;color:var(--plum);font-size:14px}
+#open{flex:none}.cur{position:relative;flex:none;display:grid;place-items:center;height:44px;padding:0 12px;border-radius:12px;background:#fff}.cur select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.cur:focus-within{outline:3px solid #3548c8;outline-offset:2px}.cur option,.cur optgroup{background:#fff;color:#2a0f2e}#count{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-left:4px;border-radius:12px;background:#fff;color:var(--plum);font-size:14px}
 .hero{overflow-x:clip;background:var(--pink);color:var(--plum);padding-top:clamp(20px,4vw,48px)}
 h1{font-size:clamp(34px,5.4vw,52px);max-width:17em}
 .shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,2vw,28px);align-items:end;margin-top:clamp(20px,3vw,36px);position:relative}
 .shelf::after{content:"";position:absolute;inset:100% -100vw auto;height:26px;background:linear-gradient(#f0402a 60%,#a81f0e 60%)}
 .shelf button{all:unset;cursor:pointer;transition:transform .2s;transform-origin:bottom}.shelf button:hover{transform:translateY(-6px)}
-.shelf button:focus-visible{outline:3px solid #3548c8;border-radius:12px}.shelf img{width:100%}
+.shelf button:focus-visible{outline:3px solid #3548c8;border-radius:12px}.shelf img{width:100%}.shelf .shot img{aspect-ratio:1;object-fit:cover;border-radius:18px 18px 0 0;background:#fff}
 .shop{padding-block:60px 48px;display:grid;grid-template-columns:1fr auto;gap:20px 16px;align-items:center}
 nav{display:flex;flex-wrap:wrap;gap:8px}nav [aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--plum)}
 .sort{font-weight:600}#grid,.note{grid-column:1/-1}
@@ -27,7 +27,7 @@ nav{display:flex;flex-wrap:wrap;gap:8px}nav [aria-pressed=true]{background:var(-
 article{display:flex;flex-direction:column}
 .pic{all:unset;cursor:pointer;display:grid;place-items:center;aspect-ratio:1;border-radius:22px;background:var(--c);overflow:hidden}
 .pic:focus-visible{outline:3px solid #3548c8;outline-offset:3px}.pic img{width:74%;height:74%;object-fit:contain;transition:transform .2s}.pic:hover img{transform:scale(1.06)}
-.photo{background:#fff;border:2px solid var(--line)}
+.pic.photo img{width:100%;height:100%}.photo{background:#fff;border:2px solid var(--line)}
 article h3{margin-top:12px;overflow-wrap:anywhere}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:6px}
 .price{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 .note,.small{color:var(--soft);font-size:14px}.low{color:light-dark(#b32412,#ff9d8c);font-size:14px;font-weight:600}
@@ -46,7 +46,7 @@ dialog{background:var(--bg);color:var(--ink);border:0;padding:20px}dialog::backd
 .total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;font-weight:700}
 form{display:grid;gap:6px}form h3{font-size:20px;margin-bottom:4px}form label{font-weight:600;font-size:15px}form input,textarea{width:100%;margin-bottom:6px}.go{min-height:52px}
 #err{color:light-dark(#b32412,#ff9d8c);font-weight:600}#done{padding-top:24px;display:grid;gap:12px}[hidden]{display:none!important}
-@media(max-width:620px){header{flex-wrap:wrap}.find{order:3;flex-basis:100%;max-width:none}#open{margin-left:auto}
+@media(max-width:620px){header{flex-wrap:wrap}.find{order:3;flex-basis:100%;max-width:none}header{gap:10px}.cur{margin-left:auto}
 .shelf{grid-template-columns:repeat(3,1fr)}.shelf button:nth-child(n+4){display:none}.shop{grid-template-columns:1fr}
 #grid{grid-template-columns:1fr 1fr;gap:24px 12px}article .row{flex-wrap:wrap}article .row button{width:100%}#item[open]{grid-template-columns:1fr}#item .pic{max-height:44vh;aspect-ratio:auto}html{scroll-padding-top:130px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

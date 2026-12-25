@@ -34,7 +34,7 @@ export async function createApp({ password, dataDir } = {}) {
       try { url = path.posix.normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)); } catch { return send(400, { error: 'Bad address' }); }
       const at = `${req.method} ${url}`;
       if (/^\/(admin|api\/admin)/.test(url) && !isAdmin(req)) return send(401, 'Password needed', 'text/plain', { 'www-authenticate': 'Basic realm="Store admin"' });
-      if (at === 'GET /api/products') return send(200, store.catalogue());
+      if (at === 'GET /api/products') return send(200, store.catalogue(new URL(req.url, 'http://x').searchParams.get('currency') ?? undefined));
       if (at === 'POST /api/orders') return send(201, await store.order(await json(req)));
       if (at === 'GET /api/admin') return send(200, store.admin());
       if (at === 'POST /api/admin/sync') { await json(req); await store.sync(); return send(200, store.admin()); }
@@ -56,7 +56,8 @@ export async function createApp({ password, dataDir } = {}) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const password = process.env.ADMIN_PASSWORD || randomBytes(6).toString('hex'), port = process.env.PORT || 3000;
   const { server, store } = await createApp({ password, dataDir: process.env.DATA_DIR });
-  console.log('Suppliers:', JSON.stringify(await store.sync()));
+  // Open within 25 seconds even if a supplier is slow; it carries on in the background.
+  await Promise.race([store.sync().then(s => console.log('Suppliers:', JSON.stringify(s))), new Promise(r => setTimeout(r, 25000))]);
   setInterval(() => store.sync().catch(console.error), store.config.syncEveryHours * 36e5);
   server.listen(port, () => {
     console.log(`Shop:  http://localhost:${port}\nAdmin: http://localhost:${port}/admin  (user: admin)`);

@@ -7,4 +7,4 @@ await s.sync();
 await rm('preview', { recursive: true, force: true });
 await cp('public', 'preview', { recursive: true }); await rm('preview/admin.html');
 await writeFile('preview/config.js', 'window.STORE_PREVIEW = true;\n');
-await writeFile('preview/products.json', JSON.stringify(s.catalogue(), null, 1));
+await writeFile('preview/products.json', JSON.stringify({ ...s.catalogue(), store: { ...s.catalogue().store, currencies: [], topCurrencies: [] } }, null, 1));

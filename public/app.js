@@ -36,16 +36,32 @@ function basket() {
     return `<div class="line">${pic(p, 'div')}<div><h3>${esc(p.name)}</h3><div class="qty"><button data-q="-1" data-id="${esc(p.id)}" aria-label="One fewer ${esc(p.name)}">−</button><span>${l.qty}</span><button data-q="1" data-id="${esc(p.id)}" ${l.qty >= max(p) ? 'disabled' : ''} aria-label="One more ${esc(p.name)}">+</button></div></div><b>${money(p.price * l.qty)}</b></div>`; }).join('')
     + (cart.length ? `<div class="total"><span>Total before delivery</span><span class="price">${money(cart.reduce((a, l) => a + get(l.id).price * l.qty, 0))}</span></div>` : $('done').hidden ? '<p>Nothing in here yet.</p>' : '');
 }
-async function load() {
-  const r = await fetch(window.STORE_PREVIEW ? 'products.json' : '/api/products');
+function currencies() {
+  const names = new Intl.DisplayNames(undefined, { type: 'currency' });
+  const opts = (label, list) => `<optgroup label="${label}">${list.map(c => `<option value="${esc(c)}">${esc(c)} · ${esc(names.of(c))}</option>`).join('')}</optgroup>`;
+  const top = store.topCurrencies, rest = store.currencies.filter(c => !top.includes(c));
+  $('currency').innerHTML = opts('Popular', top) + opts('All currencies', rest);
+  $('currency').value = store.currency;
+  $('code').textContent = store.currency + ' ▾';
+  $('cur').hidden = $('rates').hidden = store.currencies.length < 2;
+}
+let latest = 0;
+async function load(want = keep(local, 'currency')) {
+  const mine = ++latest;
+  const r = await fetch(window.STORE_PREVIEW ? 'products.json' : '/api/products' + (want ? '?currency=' + encodeURIComponent(want) : ''));
   if (!r.ok) throw new Error('load failed');
-  ({ products, store } = await r.json());
+  const d = await r.json();
+  if (mine !== latest) return; // a newer choice is already on its way
+  ({ products, store } = d);
+  currencies(); $('sample').hidden = !store.sample;
   $('note').hidden = store.acceptOrders && !window.STORE_PREVIEW;
   document.querySelectorAll('.logo').forEach(e => { e.textContent = store.name; });
   document.title = store.name + ' shop';
   if (store.email) $('mail').innerHTML = `Questions? <a href="mailto:${esc(store.email)}">${esc(store.email)}</a>`;
   if (cat !== 'All' && !products.some(p => p.category === cat)) cat = 'All';
-  $('shelf').innerHTML = products.filter(p => p.image).slice(0, 6).map(p => `<button data-item="${esc(p.id)}" aria-label="See ${esc(p.name)}"><img src="${esc(p.image)}" alt=""></button>`).join('');
+  // One from each category first, so the shelf shows the range.
+  const pics = products.filter(p => p.image), firsts = pics.filter((p, i) => pics.findIndex(x => x.category === p.category) === i);
+  $('shelf').innerHTML = [...new Set(store.sample ? pics : [...firsts, ...pics])].slice(0, 6).map(p => `<button class="${p.image.startsWith('img/') ? '' : 'shot'}" data-item="${esc(p.id)}" aria-label="See ${esc(p.name)}"><img src="${esc(p.image)}" alt=""></button>`).join('');
   cats(); grid(); basket();
 }
 
@@ -76,6 +92,10 @@ document.addEventListener('click', e => {
   }
   if (b.id === 'open') { $('done').hidden = true; basket(); $('cart').showModal(); }
 });
+$('currency').onchange = async e => {
+  const c = e.target.value;
+  try { await load(c); keep(local, 'currency', c); } catch { e.target.value = store.currency; }
+};
 $('q').oninput = $('sort').onchange = grid;
 
 const draft = keep(session, 'draft') || {};
@@ -86,7 +106,7 @@ $('buy').onsubmit = async e => {
   if (window.STORE_PREVIEW || !store.acceptOrders) { $('err').textContent = 'The shop is not open yet, so the order was not sent.'; return; }
   busy = true; const go = $('buy').querySelector('.go'); go.disabled = true; $('err').textContent = '';
   try {
-    const r = await fetch('/api/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+    const r = await fetch('/api/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ currency: store.currency,
       customer: Object.fromEntries(fields.map(f => [f, $(f).value])), items: cart.map(l => ({ ...l, price: get(l.id).price })) }) });
     const o = await r.json();
     if (!r.ok) { if (r.status === 409) await load(); throw new Error(o.error); }

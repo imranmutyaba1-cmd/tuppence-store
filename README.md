@@ -12,7 +12,20 @@ Needs Node 20 or newer. There is nothing to install.
 Price = your cost plus the markup (or the minimum profit, if larger), raised to cover the payment fee, then rounded up.
 Starting values are in `config.json`. Once you save prices in the admin page, those are used instead (`data/pricing.json`).
 
-## Adding a supplier
+## Currencies
+Shoppers pick from about 160 currencies. Rates update daily and prices are rounded up. Keep the credit link in the
+footer: the rate service requires it. `topCurrencies` in `config.json` sets which come first.
+If rates cannot be fetched for four days, the shop goes back to its own currency only.
+
+## Real products from CJ Dropshipping
+1. Open a free account at https://www.cjdropshipping.com, install the "API" app under Apps, then add a key of type "API Key".
+2. Set it as the environment variable `CJ_API_KEY` where the shop is hosted. Never put it in a file here.
+3. The sample products are replaced at the next start. Choose what to sell under `searches` in `config.json`.
+
+CJ's delivery charge is extra and depends on the country. Products with sizes or colours are listed once, at the highest price;
+agree the choice with the customer.
+
+## Other suppliers
 Add an entry to `suppliers` in `config.json` and set `"enabled": true`, then restart.
 
 | type | source |
@@ -21,8 +34,7 @@ Add an entry to `suppliers` in `config.json` and set `"enabled": true`, then res
 | `json` | a product API; `list` says where the array is, `map` which field is which |
 | `shopify` | the address of a Shopify store |
 
-`exchangeRate` converts the supplier's currency to yours. Turn off the `sample` supplier when you add a real one.
-Get each store's permission to resell its products and use its photos.
+`currency` is the supplier's currency. Get each store's permission to resell its products and use its photos.
 
 ## Orders
 An order is saved as "awaiting payment". The admin page shows the customer, what to buy, and a link to buy it.

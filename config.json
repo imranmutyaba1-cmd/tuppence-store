@@ -4,26 +4,120 @@
   "contactEmail": "",
   "acceptOrders": false,
   "syncEveryHours": 6,
-  "pricing": { "markupPercent": 15, "minProfit": 2, "paymentFeePercent": 3, "roundTo": 0.5 },
+  "pricing": {
+    "markupPercent": 15,
+    "minProfit": 2,
+    "paymentFeePercent": 3,
+    "roundTo": 0.5
+  },
   "suppliers": [
     {
-      "id": "sample", "name": "Sample supplier", "enabled": true,
-      "type": "csv", "source": "suppliers/sample.csv", "exchangeRate": 1,
-      "map": { "id": "sku", "name": "title", "cost": "price", "category": "category", "stock": "stock", "image": "photo", "url": "link", "description": "details" }
+      "id": "cj",
+      "name": "CJ Dropshipping",
+      "enabled": true,
+      "type": "cj",
+      "keyEnv": "CJ_API_KEY",
+      "currency": "USD",
+      "searches": [
+        {
+          "category": "Home",
+          "keyword": "table lamp"
+        },
+        {
+          "category": "Tech",
+          "keyword": "wireless earbuds"
+        },
+        {
+          "category": "Kitchen",
+          "keyword": "kitchen gadget"
+        },
+        {
+          "category": "Bags",
+          "keyword": "backpack"
+        },
+        {
+          "category": "Beauty",
+          "keyword": "makeup brush"
+        },
+        {
+          "category": "Phones",
+          "keyword": "phone holder"
+        }
+      ]
     },
     {
-      "id": "dummyjson", "name": "DummyJSON (test data)", "enabled": false,
-      "type": "json", "source": "https://dummyjson.com/products?limit=100", "list": "products", "exchangeRate": 1,
-      "map": { "id": "id", "name": "title", "cost": "price", "category": "category", "stock": "stock", "image": "thumbnail", "description": "description" }
+      "id": "sample",
+      "name": "Sample supplier",
+      "enabled": "fallback",
+      "type": "csv",
+      "source": "suppliers/sample.csv",
+      "map": {
+        "id": "sku",
+        "name": "title",
+        "cost": "price",
+        "category": "category",
+        "stock": "stock",
+        "image": "photo",
+        "url": "link",
+        "description": "details"
+      },
+      "currency": "USD"
     },
     {
-      "id": "fakestore", "name": "Fake Store API (test data)", "enabled": false,
-      "type": "json", "source": "https://fakestoreapi.com/products", "exchangeRate": 1,
-      "map": { "id": "id", "name": "title", "cost": "price", "category": "category", "image": "image", "description": "description" }
+      "id": "dummyjson",
+      "name": "DummyJSON (test data)",
+      "enabled": false,
+      "type": "json",
+      "source": "https://dummyjson.com/products?limit=100",
+      "list": "products",
+      "map": {
+        "id": "id",
+        "name": "title",
+        "cost": "price",
+        "category": "category",
+        "stock": "stock",
+        "image": "thumbnail",
+        "description": "description"
+      },
+      "currency": "USD"
     },
     {
-      "id": "shopify-partner", "name": "A Shopify store you have an agreement with", "enabled": false,
-      "type": "shopify", "source": "https://their-store.example", "exchangeRate": 1
+      "id": "fakestore",
+      "name": "Fake Store API (test data)",
+      "enabled": false,
+      "type": "json",
+      "source": "https://fakestoreapi.com/products",
+      "map": {
+        "id": "id",
+        "name": "title",
+        "cost": "price",
+        "category": "category",
+        "image": "image",
+        "description": "description"
+      },
+      "currency": "USD"
+    },
+    {
+      "id": "shopify-partner",
+      "name": "A Shopify store you have an agreement with",
+      "enabled": false,
+      "type": "shopify",
+      "source": "https://their-store.example",
+      "currency": "USD"
     }
+  ],
+  "topCurrencies": [
+    "USD",
+    "GBP",
+    "UGX",
+    "EUR",
+    "KES",
+    "TZS",
+    "RWF",
+    "NGN",
+    "ZAR",
+    "AED",
+    "INR",
+    "CNY"
   ]
 }
